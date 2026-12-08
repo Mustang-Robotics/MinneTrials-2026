@@ -49,7 +49,7 @@ public class DriveSubsystem extends SubsystemBase {
   public Pose2d initialPosition = new Pose2d();
   private final DifferentialDrivePoseEstimator m_odometry = 
     new DifferentialDrivePoseEstimator(kinematics, Rotation2d.fromDegrees(m_gyro.getAngle(IMUAxis.kZ)), 0.0, 0.0, initialPosition);
-  public Vision vision = new Vision();
+  //public Vision vision = new Vision();
   
   public DriveSubsystem() {
     
@@ -109,12 +109,12 @@ public class DriveSubsystem extends SubsystemBase {
         getLeftPositionMeters(),
         getRightPositionMeters());
 
-    var visionBottomEst = vision.getBottomEstimatedGlobalPose();
+    /*var visionBottomEst = vision.getBottomEstimatedGlobalPose();
     visionBottomEst.ifPresent(
       est -> {
         var estStdDevs = vision.getEstimationStdDevs();
         m_odometry.addVisionMeasurement(est.estimatedPose.toPose2d(), est.timestampSeconds, estStdDevs);
-    });
+    });*/
   }
 
   public void setVoltage(double leftVolts, double rightVolts) {

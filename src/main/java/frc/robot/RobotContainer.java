@@ -53,7 +53,7 @@ public class RobotContainer {
       new InstantCommand(() -> m_elevator.changeSetpoint(Setpoints.kElevatorLow), m_elevator),
       new InstantCommand(() -> m_arm.changeSetpoint(Setpoints.kArmHigh), m_arm)
     ));
-
+    
     // Configure the trigger bindings
     configureBindings(); //this is a method created below, we are running it here to define the triggers for commands
     m_chooser = AutoBuilder.buildAutoChooser(); //the chooser created above gets defined to select between pathplanner autos
