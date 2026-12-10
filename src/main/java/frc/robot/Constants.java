@@ -14,17 +14,17 @@
 //This section is all of the classes that are being use in this section of the code.
 package frc.robot;
 
-import com.pathplanner.lib.config.RobotConfig;
+//import com.pathplanner.lib.config.RobotConfig;
 
 //import edu.wpi.first.math.Matrix;
-import edu.wpi.first.math.VecBuilder;
-import edu.wpi.first.math.Vector;
+//import edu.wpi.first.math.VecBuilder;
+//import edu.wpi.first.math.Vector;
 //import edu.wpi.first.math.geometry.Rotation3d;
 //import edu.wpi.first.math.geometry.Transform3d;
 //import edu.wpi.first.math.geometry.Translation3d;
 //import edu.wpi.first.math.numbers.N1;
-import edu.wpi.first.math.numbers.N2;
-import edu.wpi.first.math.numbers.N3;
+//import edu.wpi.first.math.numbers.N2;
+//import edu.wpi.first.math.numbers.N3;
 import edu.wpi.first.math.util.Units;
 
 public final class Constants {
@@ -85,7 +85,7 @@ public final class Constants {
   }
 
   //Constants related to pathplanner
-  public static final class AutoConfig {
+  /*public static final class AutoConfig {
 
     //////////////////////////////////////////////////////////////////////////////////////////////////////
     //Changable values for tuning the robot. These are the only values that should be changed in the pathplanner class.
@@ -95,8 +95,8 @@ public final class Constants {
     //////////////////////////////////////////////////////////////////////////////////////////////////////
     //////////////////////////////////////////////////////////////////////////////////////////////////////
     
-    public static final Vector<N3> qelems = VecBuilder.fill(0.0625, 0.0625, .0625); //these and the next ones are related to acceptable error in the path see the link below for more info
-    public static final Vector<N2> relems = VecBuilder.fill(.5, 1); //more info here https://docs.wpilib.org/en/stable/docs/software/advanced-controls/state-space/state-space-intro.html#lqr-tuning
+    public static final Vector<N3> qelems = VecBuilder.fill(.0625, .0625, .0625); //these and the next ones are related to acceptable error in the path see the link below for more info
+    public static final Vector<N2> relems = VecBuilder.fill(.25, .25); //more info here https://docs.wpilib.org/en/stable/docs/software/advanced-controls/state-space/state-space-intro.html#lqr-tuning
     //adds the robot settings from the pathplanner app
     public static RobotConfig config;
       static {
@@ -106,7 +106,7 @@ public final class Constants {
         e.printStackTrace(); //tells you if the try statement failed
       }
     }
-  }
+  }*/
 
   //constants related to photonvision
   /*public static class Vision {

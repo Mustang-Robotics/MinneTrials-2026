@@ -13,32 +13,20 @@
                 "data": {
                   "pathName": "Blue Left"
                 }
-              },
-              {
-                "type": "named",
-                "data": {
-                  "name": "ElevatorUp"
-                }
               }
             ]
           }
         },
         {
-          "type": "named",
+          "type": "wait",
           "data": {
-            "name": "ArmDown"
+            "waitTime": 2.5
           }
         },
         {
           "type": "path",
           "data": {
             "pathName": "Blue Left 2"
-          }
-        },
-        {
-          "type": "named",
-          "data": {
-            "name": "Reset"
           }
         }
       ]

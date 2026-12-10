@@ -14,20 +14,22 @@ package frc.robot;
 import frc.robot.Constants.OperatorConstants;
 import frc.robot.Constants.Setpoints;
 import frc.robot.commands.ArcadeDrive;
+import frc.robot.commands.AutoDrive;
 import frc.robot.subsystems.Arm;
 import frc.robot.subsystems.DriveSubsystem;
 import frc.robot.subsystems.Elevator;
 
-import com.pathplanner.lib.auto.AutoBuilder;
-import com.pathplanner.lib.auto.NamedCommands;
+//import com.pathplanner.lib.auto.AutoBuilder;
+//import com.pathplanner.lib.auto.NamedCommands;
 
-import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
-import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
+//import edu.wpi.first.wpilibj.smartdashboard.SendableChooser;
+//import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import edu.wpi.first.wpilibj2.command.InstantCommand;
 import edu.wpi.first.wpilibj2.command.ParallelCommandGroup;
 import edu.wpi.first.wpilibj2.command.RunCommand;
 import edu.wpi.first.wpilibj2.command.SequentialCommandGroup;
+import edu.wpi.first.wpilibj2.command.WaitCommand;
 import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
 
 
@@ -42,22 +44,22 @@ public class RobotContainer {
   private final CommandXboxController m_driverController =
       new CommandXboxController(OperatorConstants.kDriverControllerPort);
 
-  private final SendableChooser<Command> m_chooser; //creates a place to pick which auto routine we want to run from shuffleboard
+  //private final SendableChooser<Command> m_chooser; //creates a place to pick which auto routine we want to run from shuffleboard
 
   /** The container for the robot. Contains subsystems, OI devices, and commands. */
   public RobotContainer() {
     //Pathplanner auto commands are registered here, this is where we can create our own commands to be used in pathplanner if we want to
-    NamedCommands.registerCommand("ElevatorUp", new InstantCommand(() -> m_elevator.changeSetpoint(Setpoints.kElevatorHigh), m_elevator));
-    NamedCommands.registerCommand("ArmDown", new InstantCommand(() -> m_arm.changeSetpoint(Setpoints.kArmLow), m_arm));
-    NamedCommands.registerCommand("Reset", new ParallelCommandGroup(
-      new InstantCommand(() -> m_elevator.changeSetpoint(Setpoints.kElevatorLow), m_elevator),
-      new InstantCommand(() -> m_arm.changeSetpoint(Setpoints.kArmHigh), m_arm)
-    ));
+    //NamedCommands.registerCommand("ElevatorUp", new InstantCommand(() -> m_elevator.changeSetpoint(Setpoints.kElevatorHigh), m_elevator));
+    //NamedCommands.registerCommand("ArmDown", new InstantCommand(() -> m_arm.changeSetpoint(Setpoints.kArmLow), m_arm));
+    //NamedCommands.registerCommand("Reset", new ParallelCommandGroup(
+    //  new InstantCommand(() -> m_elevator.changeSetpoint(Setpoints.kElevatorLow), m_elevator),
+    //  new InstantCommand(() -> m_arm.changeSetpoint(Setpoints.kArmHigh), m_arm)
+    //));
     
     // Configure the trigger bindings
     configureBindings(); //this is a method created below, we are running it here to define the triggers for commands
-    m_chooser = AutoBuilder.buildAutoChooser(); //the chooser created above gets defined to select between pathplanner autos
-    SmartDashboard.putData("Auto Chooser", m_chooser); //adding the chooser to shuffleboard
+    //m_chooser = AutoBuilder.buildAutoChooser(); //the chooser created above gets defined to select between pathplanner autos
+    //SmartDashboard.putData("Auto Chooser", m_chooser); //adding the chooser to shuffleboard
   }
 
   //method to configure trigger bindings any thing we want the robot to do based on some state (button press, or sensor value) should go in here
@@ -82,10 +84,36 @@ public class RobotContainer {
     m_drive.setDefaultCommand(
         new ArcadeDrive(m_drive,() -> -m_driverController.getLeftY(),() -> -m_driverController.getRightX(),() -> m_driverController.leftBumper().getAsBoolean())); //using arcade drive command. telling which controller buttons are inputs
   }
+
+private Command auto() {
+    return new InstantCommand(
+        () -> m_elevator.changeSetpoint(Setpoints.kElevatorHigh),
+        m_elevator
+    )
+    .andThen(new AutoDrive(m_drive, .2, 0).withTimeout(2))//Change the timeout to how long you want the robot to drive forward for
+    .andThen(new AutoDrive(m_drive,0,0).withTimeout(.01))//stopping the robot after driving forward
+    .andThen(new InstantCommand(
+        () -> m_arm.changeSetpoint(Setpoints.kArmLow),
+        m_arm
+    ))
+    .andThen(new WaitCommand(2))//Giving time for the arm to move down before driving backward
+    .andThen(new AutoDrive(m_drive, -.2, 0).withTimeout(.5))//Change the timeout to how long you want the robot to drive backward for
+    .andThen(new AutoDrive(m_drive,0,0).withTimeout(.01))//stopping the robot after driving backward
+    .andThen(new ParallelCommandGroup(
+        new InstantCommand(
+            () -> m_elevator.changeSetpoint(Setpoints.kElevatorLow),
+            m_elevator
+        ),
+        new InstantCommand(
+            () -> m_arm.changeSetpoint(Setpoints.kArmHigh),
+            m_arm
+        )
+    ));
+}
   
 
   //making a command to call autonomous in Robot.java nothing else needs to be done here if we are just using pathplanner
   public Command getAutonomousCommand() {
-    return m_chooser.getSelected();
+    return auto();
   }
 }

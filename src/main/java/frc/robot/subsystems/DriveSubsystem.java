@@ -4,8 +4,8 @@
 
 package frc.robot.subsystems;
 
-import com.pathplanner.lib.auto.AutoBuilder;
-import com.pathplanner.lib.controllers.PPLTVController;
+//import com.pathplanner.lib.auto.AutoBuilder;
+//import com.pathplanner.lib.controllers.PPLTVController;
 import com.revrobotics.RelativeEncoder;
 import com.revrobotics.ResetMode;
 import com.revrobotics.spark.SparkClosedLoopController;
@@ -21,13 +21,13 @@ import edu.wpi.first.math.estimator.DifferentialDrivePoseEstimator;
 import edu.wpi.first.wpilibj2.command.SubsystemBase;
 import edu.wpi.first.wpilibj.ADIS16470_IMU;
 import edu.wpi.first.wpilibj.ADIS16470_IMU.IMUAxis;
-import edu.wpi.first.wpilibj.DriverStation;
+//import edu.wpi.first.wpilibj.DriverStation;
 import edu.wpi.first.wpilibj.smartdashboard.Field2d;
 import edu.wpi.first.math.geometry.Rotation2d;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import frc.robot.Configs;
-import frc.robot.Constants.AutoConfig;
+//import frc.robot.Constants.AutoConfig;
 import frc.robot.Constants.DriveConstants;
 
 public class DriveSubsystem extends SubsystemBase {
@@ -77,12 +77,12 @@ public class DriveSubsystem extends SubsystemBase {
     leftEncoder.setPosition(0);
     rightEncoder.setPosition(0);
 
-    AutoBuilder.configure(
+    /*AutoBuilder.configure(
     this::getPose, // Robot pose supplier
     this::resetOdometry, // Method to reset odometry (will be called if your auto has a starting pose)
     this::getRobotRelaviteSpeeds, // ChassisSpeeds supplier. MUST BE ROBOT RELATIVE
     (ChassisSpeeds speeds) -> runClosedLoop(speeds), // Method that will drive the robot given ROBOT RELATIVE ChassisSpeeds
-    new PPLTVController(AutoConfig.qelems, AutoConfig.relems, 0.2, 3.2), // 3.2 m/s = 10.5 ft/s
+    new PPLTVController(AutoConfig.qelems, AutoConfig.relems, 0.02, 3.2), // 3.2 m/s = 10.5 ft/s
     AutoConfig.config,
     () -> {
       var alliance = DriverStation.getAlliance();
@@ -92,7 +92,7 @@ public class DriveSubsystem extends SubsystemBase {
       return false;
     },
     this // Reference to this subsystem to set requirements
-  );
+  );*/
     
   }
 
